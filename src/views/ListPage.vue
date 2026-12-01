@@ -101,10 +101,10 @@
             <div class="search-section">
               <h2>Artistes</h2>
 
-              <button @click="goToAllArtists">
+              <span @click="goToAllArtists">
                 Voir tout 
                 ({{ searchArtists().length }})
-              </button>
+              </span>
             </div>
             <ion-list lines="none" >
             <!-- Affiche seulement 4 artistes -->
@@ -163,88 +163,8 @@
         </div>
       </div>
 
-          
 
       </div>
-
-      <!-- Filtres modal window opened when clicking Filtrer button -->
-      <ion-modal
-        ref="modal"
-        trigger="open-modal"
-        :initial-breakpoint="1"
-        :breakpoints="[0, 1]"
-      >
-        <!-- Filtres modal window content -->
-        <ion-content>
-          <ion-toolbar id="modal-header">
-            <ion-icon
-              class="modal-icon"
-              size="medium"
-              slot="start"
-              :src="optionsOutline"
-            ></ion-icon>
-            <ion-text id="modal-heading"><p>Filtres</p></ion-text>
-            <ion-icon
-              class="modal-icon"
-              size="medium"
-              slot="end"
-              :src="close"
-              @click="dismissModal()"
-            ></ion-icon>
-          </ion-toolbar>
-
-          <!-- Choose how to order the results -->
-          <div class="titreTrier">
-            <h3>Trier</h3>
-            <ion-radio-group v-model="draftFilters.sortBy">
-              <ion-item lines="none">
-                <ion-radio value="Distance">Distance</ion-radio>
-              </ion-item>
-              <ion-item lines="none">
-                <ion-radio value="AZ">A-Z</ion-radio>
-              </ion-item>
-              <ion-item lines="none">
-                <ion-radio value="Date">Date</ion-radio>
-              </ion-item>
-            </ion-radio-group>
-          </div>
-
-
-          <!--Par quartier-->
-          <div class="filter-section">
-            <h3>Par badge</h3>
-            <div v-for="badge in badgesCollectionsStore.boroughCollection"
-              :key="badge.id" class="filter-option"
-              :class="{ selected: draftFilters.badges.includes(badge.title) }"
-              @click="toggleDraftBadge(badge.title)">
-              {{ badge.title }}
-              <ion-icon v-if="draftFilters.badges.includes(badge.title)" :icon="checkmarkOutline"/>
-            </div>
-          </div>
-
-          <!-- Types de découvertes -->
-          <div class="filter-section">
-            <h3>Types de découvertes</h3>
-
-            <div v-for="type in discoveryFilterTypes"
-              :key="type.value" class="filter-option"
-              :class="{ selected: draftFilters.types.includes(type.value) }" @click="toggleDraftType(type.value)">
-        {{ type.label }}
-            <ion-icon v-if="draftFilters.types.includes(type.value)" :icon="checkmarkOutline"/>
-            </div>
-          </div>
-
-          <div class="filter-actions">
-            <ion-button fill="clear" @click="resetDraftFilters">
-              Réinitialiser
-            </ion-button>
-            <ion-button @click="applyFilters">
-              Appliquer
-            </ion-button>
-          </div>
-            
-        </ion-content>
-      </ion-modal>
 
       <!-- Selected discovery full details modal -->
       <ion-modal
@@ -260,8 +180,6 @@
               @close-discovery-details-full-modale="discoveryDetailsFullModalOpen = false"
           />
       </ion-modal>
-
-
 
 
       <!-- Selected discovery full details modal -->

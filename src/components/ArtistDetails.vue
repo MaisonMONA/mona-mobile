@@ -25,8 +25,10 @@
       </div>
 
     <!-- Artist info -->
-    <div class="artist-bio">
-      
+    <div class="artist-bio"
+      v-if="artist.links?.bio?.fr || artist.links?.bio?.en ||
+         artist.links?.website || artist.links?.wikipedia ||
+         artist.links?.facebook || artist.links?.instagram">
 
       <!-- Biography -->
       <a
@@ -535,8 +537,6 @@ ion-list {
   }
 
   .artist-avatar img {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     padding:10px;
   }

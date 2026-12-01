@@ -26,7 +26,7 @@
                 <ion-list lines="none">
                     <ion-item id="artist-result" v-for="artist in sortedArtists" :key="artist.id" 
                     @click="openArtistDetails(artist)"> 
-                      <img slot="start" :src="getArtistPin()" class="artist-icon" alt="Art public"/>
+                      <img class = "artist-icon" src="/assets/drawable/icons/defaultUserAvatar.svg" alt="Default avatar"/>
                       <ion-label>
                         <h2>{{ artist.name }}</h2>
                         <p>{{ getArtworkCount(artist) }} œuvres répertoriées</p>
@@ -159,7 +159,6 @@ export default {
         chevronUpOutline,
 
         filtersModalOpen: false,  
-        artistPinDataUrl: null,
         searchText: this.$route.query.search || "",
         artistsList: [],
         artworksList: [],
@@ -237,7 +236,6 @@ export default {
     this.artistsList = ArtistDatabase.getAll();
     this.artworksList = ArtworkDatabase.getAll();
 
-    this.artistPinDataUrl = createDefaultPinCanvas("artwork", "art_public", false).toDataURL();
   },
 
   methods: {
@@ -312,9 +310,6 @@ export default {
       this.filtersModalOpen = false;
     },
 
-    getArtistPin() {
-      return this.artistPinDataUrl || "";
-    },
 
     // Number of artworks for an artist
     getArtworkCount(artist) {
