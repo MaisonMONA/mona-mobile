@@ -55,12 +55,11 @@
                   
                   <!-- Trier -->
                   <div class="filter-section">
-                    <div class="filter-section-header" @click="showSortSection = !showSortSection">
+                    <div class="filter-section-header">
                       <h3>Trier par</h3> 
-                      <ion-icon :icon="showSortSection ? chevronUpOutline : chevronDownOutline"></ion-icon>
                     </div>
 
-                    <div v-if="showSortSection">
+                    <div>
                       <ion-radio-group v-model="draftFilters.sortBy">
                         <ion-item>
                           <ion-radio value="AZ">A-Z</ion-radio>
@@ -75,6 +74,27 @@
                     </div>
                   </div>
 
+                  <!-- Filter by Artist type -->
+                  <div class="filter-section">
+                    <div class="filter-section-header">
+                      <h3>Type d'artiste</h3>
+                  </div>
+
+                  <ion-radio-group v-model="draftFilters.artistType">
+                    <ion-item>
+                      <ion-radio value="all">Tous</ion-radio>
+                    </ion-item>
+
+                    <ion-item>
+                      <ion-radio value="individual">Artistes individuels</ion-radio>
+                    </ion-item>
+
+                    <ion-item>
+                      <ion-radio value="collective">Collectifs</ion-radio>
+                    </ion-item>
+                  </ion-radio-group>
+                </div>
+
 
                   <div class="filter-actions">
                     <ion-button fill="clear" @click="resetFilters">
@@ -82,7 +102,7 @@
                     </ion-button>
 
                     <ion-button class="show-results" @click="applyFilters">
-                      VOIR {{filteredArtists.length}} RÉSULTATS
+                      VOIR {{draftResultCount}} RÉSULTATS
                     </ion-button>
                   </div>
                 </div>
@@ -138,7 +158,6 @@ export default {
         chevronDownOutline,
         chevronUpOutline,
 
-        showSortSection: true,
         filtersModalOpen: false,  
         artistPinDataUrl: null,
         searchText: this.$route.query.search || "",
@@ -147,10 +166,12 @@ export default {
 
         draftFilters: {
           sortBy: "AZ",
+          artistType: "all",
         },
 
         appliedFilters: {
           sortBy: "AZ",
+          artistType: "all",
         },
     };
   },
@@ -158,9 +179,30 @@ export default {
   computed: {
      // Filters artists according to the search
     filteredArtists() {
-      return this.artistsList.filter((artist) =>
-        this.isSimilar(artist.name, this.searchText)
-      );
+      return this.artistsList.filter((artist) =>{
+        const matchesSearch = this.isSimilar(artist.name, this.searchText);
+        const matchesType = 
+          this.appliedFilters.artistType === "all" ||
+
+          // Not all individual artist's type == individual
+          (this.appliedFilters.artistType === "individual" && artist.is != "collective") ||
+          (this.appliedFilters.artistType === "collective" && artist.is === "collective");
+
+          return matchesSearch && matchesType;
+      });
+    },
+
+    draftResultCount() {
+      return this.artistsList.filter((artist) => {
+        const matchesSearch = this.isSimilar(artist.name, this.searchText);
+
+        const matchesType =
+          this.draftFilters.artistType === "all" ||
+          (this.draftFilters.artistType === "individual" && artist.is !== "collective") ||
+          (this.draftFilters.artistType === "collective" && artist.is === "collective");
+
+          return matchesSearch && matchesType;
+      }).length;
     },
 
 
@@ -243,6 +285,7 @@ export default {
     openFilters() {
       this.draftFilters = {
       sortBy: this.appliedFilters.sortBy,
+      artistType: this.appliedFilters.artistType,
       };
 
       this.filtersModalOpen = true;
@@ -251,16 +294,19 @@ export default {
     resetFilters() {
       this.draftFilters = {
         sortBy: "AZ",
+        artistType: "all",
       };
 
       this.appliedFilters = {
         sortBy: "AZ",
+        artistType: "all",
       };
     },
 
     applyFilters() {
       this.appliedFilters = {
         sortBy: this.draftFilters.sortBy,
+        artistType: this.draftFilters.artistType,
       };
 
       this.filtersModalOpen = false;
