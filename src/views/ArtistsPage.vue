@@ -63,7 +63,7 @@
                     <div v-if="showSortSection">
                       <ion-radio-group v-model="draftFilters.sortBy">
                         <ion-item>
-                          <ion-radio value="AZ">Ordre alphabétique</ion-radio>
+                          <ion-radio value="AZ">A-Z</ion-radio>
                         </ion-item>
                         <ion-item>
                           <ion-radio value="count-dec">Nombre d'œuvres décroissant</ion-radio>

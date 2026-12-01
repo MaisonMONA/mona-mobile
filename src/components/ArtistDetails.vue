@@ -13,6 +13,9 @@
         <div class="artist-heading">
           <h1 class="artist-title">{{ artist.name }}</h1>
           <p>{{ artworksDetails.length }} œuvres répertoriées</p>
+          <p class= "type" v-if="artist.is === 'collective'">Collectif</p>
+          <p class= "type" v-else>Artiste individuel</p>
+          
         </div>
         
         <div class="artist-avatar">
@@ -21,34 +24,64 @@
 
       </div>
 
-    <!--Biography links-->
-      <div v-if="artist.links?.bio?.fr || artist.links?.bio?.en" class="artist-bio">
-        <p v-if="artist.is === 'collective'">Collectif</p>
-        <p v-else>Artiste individuel</p>
+    <!-- Artist info -->
+    <div class="artist-bio">
+      
 
-        <a v-if="artist.links?.bio?.fr" :href="artist.links.bio.fr" target="_blank" rel="noopener noreferrer">
-            Consulter la biographie (FR)
-        </a>
+      <!-- Biography -->
+      <a
+        v-if="artist.links?.bio?.fr" :href="artist.links.bio.fr"
+        target="_blank" rel="noopener noreferrer">
+        Consulter la biographie (FR)
+      </a>
 
-        <a v-if="artist.links?.bio?.en" :href="artist.links.bio.en" target="_blank" rel="noopener noreferrer">
-            Read biography (EN)
-        </a>
-      </div>
+      <a
+        v-if="artist.links?.bio?.en"
+        :href="artist.links.bio.en" target="_blank" rel="noopener noreferrer">
+        Read biography (EN)
+      </a>
 
-      <div v-else class="artist-bio">
-        <p v-if="artist.is === 'collective'">Collectif</p>
-        <p v-else>Artiste individuel</p>
-        <p>Aucune biographie disponible pour cet artiste.</p>
-      </div>
+      <!-- Site -->
+      <a
+        v-if="artist.links?.website" :href="artist.links.website"
+        target="_blank"
+        rel="noopener noreferrer">
+        Site web
+      </a>
+
+      <!-- Wikipedia -->
+      <a
+        v-if="artist.links?.wikipedia" :href="artist.links.wikipedia"
+        target="_blank" rel="noopener noreferrer">
+        Wikipedia
+      </a>
+
+      <!-- Facebook -->
+      <a
+        v-if="artist.links?.facebook" :href="artist.links.facebook"
+        target="_blank" rel="noopener noreferrer">
+        Facebook
+      </a>
+
+      <!-- Instagram -->
+      <a
+        v-if="artist.links?.instagram" :href="artist.links.instagram"
+        target="_blank" rel="noopener noreferrer"
+      > 
+        Instagram
+      </a>
+    </div>
 
 
       <!-- Artist artworks -->
-      <h2>Œuvres</h2>
+      <div class="artworks-header">
+        <h2>Aperçu des œuvres</h2>
+      </div>
 
       <ion-list lines="none">
         <ion-item id="artwork-list"
-        v-for="artwork in artworksDetails"
-        :key="artwork.id">
+        v-for="artwork in displayedArtworks"
+        :key="artwork.id" @click="openDiscoveryDetails(artwork)">
 
         <!-- Discovery pin icon (canvas-rendered) -->
           <img
@@ -83,11 +116,32 @@
           </ion-label>
         </ion-item>
       </ion-list>
+      <ion-button
+      v-if="artworksDetails.length > 6" expand="block"
+      fill="outline" class="see-all-artworks-button"
+      @click="showAllArtworks = !showAllArtworks">
+        {{ showAllArtworks ? "Voir moins" : "Voir toutes ses œuvres" }}
+      </ion-button>
     </div>
     <div v-else class="empty">
       Artiste introuvable.
     </div>
     </ion-content>
+
+    <!-- Selected discovery full details modal -->
+    <ion-modal
+      :is-open="discoveryDetailsModalOpen"
+      :breakpoints="[0, 1]"
+      :initial-breakpoint="1"
+      :show-backdrop="true"
+      @didDismiss="discoveryDetailsModalOpen = false"
+    >
+    <DiscoveryDetailsFullModale
+      v-if="selectedDiscovery"
+      :selected-discovery="selectedDiscovery"
+      @close-discovery-details-full-modale="discoveryDetailsModalOpen = false"
+    />
+    </ion-modal>
   </ion-page>
 </template>
 
@@ -103,7 +157,7 @@ import {
 } from "@ionic/vue";
 
 import { chevronBackOutline } from "ionicons/icons";
-
+import DiscoveryDetailsFullModale from "@/components/DiscoveryDetailsFullModale.vue";
 import { ArtworkDatabase } from "@/internal/databases/ArtworkDatabase";
 import { ArtistDatabase } from "@/internal/databases/ArtistDatabase";
 import { UserData } from "@/internal/databases/UserData";
@@ -132,6 +186,7 @@ export default {
     IonList,
     IonItem,
     IonLabel,
+    DiscoveryDetailsFullModale,
   },
 
   props: {
@@ -146,6 +201,11 @@ export default {
     return{
       Distance,
       chevronBackOutline,
+      
+
+      discoveryDetailsModalOpen: false,
+      selectedDiscovery: null,
+      showAllArtworks: false,
 
       lat2: UserData.getLocation(false)[1],
       lng2: UserData.getLocation(false)[0],
@@ -177,7 +237,15 @@ export default {
         )
       );
     },
+    displayedArtworks() {
+      if (this.showAllArtworks) {
+        return this.artworksDetails;
+      }
+
+      return this.artworksDetails.slice(0, 6);
+    },
   },
+
 
   async mounted(){
     
@@ -196,6 +264,11 @@ export default {
   },
 
   methods: {
+
+    openDiscoveryDetails(discovery) {
+      this.selectedDiscovery = discovery;
+      this.discoveryDetailsModalOpen = true;
+    },
 
     getDefaultPinDataUrl(discovery) {
       const isTargeted = UserData.isTargeted(discovery.id, discovery.dType);
@@ -379,6 +452,10 @@ export default {
 .artist-bio a {
   display: block;
   color:#222222;
+}
+
+.type{
+  color:#FFE59980;
 }
 
 h2 {

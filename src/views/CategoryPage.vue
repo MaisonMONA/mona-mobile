@@ -95,10 +95,10 @@
                 <ion-radio value="Distance">Distance</ion-radio>
               </ion-item>
               <ion-item>
-                <ion-radio value="AZ">Ordre alphabétique</ion-radio>
+                <ion-radio value="AZ">A-Z</ion-radio>
               </ion-item>
               <ion-item lines="none">
-                <ion-radio value="Date">Date</ion-radio>
+                <ion-radio value="Date">Plus récents</ion-radio>
               </ion-item>
             </ion-radio-group>
           </div>
@@ -175,7 +175,6 @@
         />
     </ion-modal>
 
-        
     </ion-content>
   </ion-page>
 </template>

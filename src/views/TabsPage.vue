@@ -64,13 +64,11 @@ import {
   IonLabel,
 } from "@ionic/vue";
 import inactiveMap from "/assets/drawable/icons/inactive_map_tab_icon.svg";
-import inactiveList from "/assets/drawable/icons/inactive_list_tab_icon.svg";
 import inactiveCollection from "/assets/drawable/icons/inactive_collection_tab_icon.svg";
 import inactiveMore from "/assets/drawable/icons/inactive_more_tab_icon.svg";
 import inactiveExplorer from "/assets/drawable/icons/inactive_search.svg";
 import activeExplorer from "/assets/drawable/icons/active_search.svg";
 import activeMap from "/assets/drawable/icons/active_map_tab_icon.svg";
-import activeList from "/assets/drawable/icons/active_list_tab_icon.svg";
 import activeCollection from "/assets/drawable/icons/active_collection_tab_icon.svg";
 import activeMore from "/assets/drawable/icons/active_more_tab_icon.svg";
 import { eventBus } from "@/internal/eventBus";
@@ -88,13 +86,11 @@ export default {
   data() {
     return {
       inactiveMap,
-      inactiveList,
       inactiveCollection,
       inactiveMore,
       inactiveExplorer,
       activeExplorer,
       activeMap,
-      activeList,
       activeCollection,
       activeMore,
       activeTab: "map",

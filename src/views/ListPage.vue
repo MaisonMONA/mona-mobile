@@ -9,7 +9,7 @@
           <ion-searchbar
             id="listIonSearchBar"
             show-clear-button="always"
-            placeholder="Rechercher un.e artiste ou découverte"
+            placeholder="Rechercher un.e artiste ou un.e découverte"
             @ion-clear="triggerTextFilter('')"
             @ionInput="triggerTextFilter($event.target.value)"
             @keydown.enter="triggerTextFilter($event.target.value)"
@@ -77,15 +77,15 @@
           </div>
         </div>
 
-        <!-- Charger plus -->
+        <!-- Afficher plus -->
         <button v-if="boroughsToShow < boroughBadges.length" class="load-more-boroughs" @click="boroughsToShow += 9">
-          CHARGER PLUS DE QUARTIERS
+          AFFICHER PLUS DE QUARTIERS
           <ion-icon :icon="chevronDownOutline"></ion-icon>
         </button>
 
-        <!-- Charger moins -->
+        <!-- Afficher moins -->
         <button v-if="boroughsToShow > 9" class="load-more-boroughs" @click="boroughsToShow = 9">
-          CHARGER MOINS DE QUARTIERS
+          AFFICHER MOINS DE QUARTIERS
           <ion-icon :icon="chevronUpOutline"></ion-icon>
         </button>
       </div>
@@ -101,10 +101,10 @@
             <div class="search-section">
               <h2>Artistes</h2>
 
-              <span @click="goToAllArtists">
+              <button @click="goToAllArtists">
                 Voir tout 
                 ({{ searchArtists().length }})
-              </span>
+              </button>
             </div>
             <ion-list lines="none" >
             <!-- Affiche seulement 4 artistes -->
