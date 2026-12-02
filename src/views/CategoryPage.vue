@@ -45,8 +45,14 @@
               slot="start"
             />
 
-            <!-- Discovery title -->
-            <ion-label> {{ discovery.getTitle() }} </ion-label>
+            <!-- Discovery title and artist name -->
+            <ion-label> 
+              {{ discovery.getTitle() }} 
+              <p v-if="discovery.dType === 'artwork'"> 
+                {{ discovery.getArtists() }}
+              </p>
+            </ion-label>
+            
             <!-- Discovery to user distance  -->
             <ion-label id="distance" slot="end" class="ion-text-nowrap"
               >{{
