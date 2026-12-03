@@ -377,7 +377,6 @@ export default {
         this.$route.query.type,
       );
       discoveryLocation = getDiscoveryLocation(discovery);
-      setTimeout(() => this.focusDiscovery(discovery), 100);
     }
 
     return {
@@ -440,7 +439,7 @@ export default {
   created() {
     // If discovery in the URL has changed, update the focus on the discovery
     this.$watch(
-      () => this.$route.params,
+      () => [this.$route.query.type, this.$route.query.id],
       () => {
         if (
           this.$route.query.type &&
