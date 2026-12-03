@@ -136,12 +136,13 @@
       :breakpoints="[0, 1]"
       :initial-breakpoint="1"
       :show-backdrop="true"
-      @didDismiss="discoveryDetailsModalOpen = false"
+      @didDismiss="onDiscoveryModalDismiss"
     >
     <DiscoveryDetailsFullModale
       v-if="selectedDiscovery"
       :selected-discovery="selectedDiscovery"
       @close-discovery-details-full-modale="discoveryDetailsModalOpen = false"
+      @go-to-map="navigateAfterModalClose"
     />
     </ion-modal>
   </ion-page>
@@ -156,6 +157,7 @@ import {
   IonList,
   IonItem,
   IonLabel,
+  IonModal
 } from "@ionic/vue";
 
 import { chevronBackOutline } from "ionicons/icons";
@@ -165,6 +167,7 @@ import { ArtistDatabase } from "@/internal/databases/ArtistDatabase";
 import { UserData } from "@/internal/databases/UserData";
 import { Distance } from "@/internal/Distance";
 import { Directory, Filesystem } from "@capacitor/filesystem";
+
 
 
 import {
@@ -188,6 +191,7 @@ export default {
     IonList,
     IonItem,
     IonLabel,
+    IonModal,
     DiscoveryDetailsFullModale,
   },
 
@@ -208,6 +212,7 @@ export default {
       discoveryDetailsModalOpen: false,
       selectedDiscovery: null,
       showAllArtworks: false,
+      pendingMapRoute: null,
 
       lat2: UserData.getLocation(false)[1],
       lng2: UserData.getLocation(false)[0],
@@ -266,6 +271,21 @@ export default {
   },
 
   methods: {
+
+    navigateAfterModalClose(route) {
+    this.pendingMapRoute = route;
+    this.discoveryDetailsModalOpen = false;
+  },
+
+  onDiscoveryModalDismiss() {
+    this.discoveryDetailsModalOpen = false;
+
+    if (this.pendingMapRoute) {
+      const route = this.pendingMapRoute;
+      this.pendingMapRoute = null;
+      this.$router.push(route);
+    }
+  },
 
     openDiscoveryDetails(discovery) {
       this.selectedDiscovery = discovery;
