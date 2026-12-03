@@ -261,51 +261,38 @@ public final class MonaNativeProximityEngine {
         List<DiscoveryDistance> horizon = ring(discoveries, 0, 1000);
         List<DiscoveryDistance> outerHorizon = ring(discoveries, 1001, 2000);
         if (ringA.size() >= 5) return selection(ringA, ringMessage("🔥 Un vrai nid d’art !",
-                "Vous êtes entouré·e par " + quantityDescriptor(ringA.size())
-                        + ", juste à quelques pas. Sortez l’appareil photo !", ringA));
-        if (ringA.size() >= 3) return selection(ringA, ringMessage("👀 Ouvrez l’œil !",
-                quantityDescriptor(ringA.size()) + " se cachent tout près. "
-                        + "Saurez-vous les repérer sur la carte ?", ringA));
+                "Une belle concentration de découvertes à quelques mètres. L’appareil photo va servir !", ringA));
+        if (ringA.size() >= 3) return selection(ringA, ringMessage("👀 L’art se cache tout près !",
+                "Des découvertes sont à moins de 300 mètres. Combien en trouveras-tu ?", ringA));
         if (ringB.size() >= 7) return selection(ringB, ringMessage("📍 Un quartier plein de découvertes !",
-                "Une belle concentration de " + quantityDescriptor(ringB.size())
-                        + " vous attend à quelques minutes d’ici. Un petit détour ?", ringB));
-        if (ringB.size() >= 5) return selection(ringB, ringMessage("🎨 De l’art sur votre chemin",
-                quantityDescriptor(ringB.size()) + " se profilent dans le quartier. "
-                        + "Gardez l’œil ouvert !", ringB));
+                "Ça déborde de découvertes à quelques coins de rue ! Envie de faire un petit détour ?", ringB));
+        if (ringB.size() >= 5) return selection(ringB, ringMessage("🎨 De l’art dans le quartier !",
+                "Des decouvertes à proximité. Une belle occasion d’explorer le secteur !", ringB));
         if (ringA.size() + ringB.size() >= 5) {
             List<DiscoveryDistance> items = combine(ringA, ringB);
-            return selection(items, ringMessage("🏛️ Un terrain de jeu artistique !",
-                    "Ce secteur regorge de " + quantityDescriptor(items.size())
-                            + ". Une petite balade vous permettra peut-être d’en croiser plusieurs !", items));
+            return selection(items, ringMessage("🏛️ Un secteur riche en découvertes !",
+                    "T'as pas envie d'une ballade à la recherche de nouveaux trésors culturels ?", items));
         }
         if (ringA.size() + ringB.size() >= 4) {
             List<DiscoveryDistance> items = combine(ringA, ringB);
-            return selection(items, ringMessage("✨ Une ruelle inspirante tout près",
-                    quantityDescriptor(items.size()) + " sont éparpillées à proximité. "
-                            + "Parfait pour une petite marche d’exploration !", items));
+            return selection(items, ringMessage("✨ Une ballade pleine de potentiel !",
+                    "Il y a quelques pépites dans le secteur qui pourraient piquer ta curiosité !", items));
         }
-        if (ringC.size() >= 15) return selection(ringC, ringMessage("🏢 Un beau secteur culturel à explorer !",
-                "Un véritable concentré de découvertes vous attend dans les environs. "
-                        + "Consultez la carte pour préparer votre itinéraire !", ringC));
-        if (ringC.size() >= 10) return selection(ringC, ringMessage("🗺️ Curiosités à l’horizon...",
-                "Une belle sélection de découvertes vous attend un peu plus loin. "
-                        + "Prêt·e pour l’aventure ?", ringC));
+        if (ringC.size() >= 15) return selection(ringC, ringMessage("🏢 Un secteur culturel à explorer !",
+                "Un véritable concentré de découvertes dans les environs ! Regarde la carte pour programmer ton prochain parcours culturel !", ringC));
+        if (ringC.size() >= 10) return selection(ringC, ringMessage("🗺️ De quoi animer ta curiosité !",
+                "L’aventure artistique continue : il y a plein de découvertes à l’horizon !", ringC));
         if (ringBC.size() >= 12) return selection(ringBC, ringMessage("🚀 Destination artistique en vue !",
-                "Un véritable parcours culturel se dessine dans le quartier. "
-                        + "Ouvrez la carte pour ne rien manquer !", ringBC));
-        if (ringBC.size() >= 7) return selection(ringBC, ringMessage("💎 L’art s’invite dans le paysage",
-                "Plusieurs découvertes s’étendent dans les environs. Gardez l’œil ouvert !", ringBC));
+                "Un parcours culturel se dessine dans le quartier et les environs. De belles découvertes en perspective !", ringBC));
+        if (ringBC.size() >= 7) return selection(ringBC, ringMessage("🏞️ Envie d’une promenade artistique ?",
+                "Il y a plusieurs oeuvres à découvrir dans les environs. L'art se trouve parfois là où on ne l’attend pas !", ringBC));
         if (horizon.size() >= 6) return selection(horizon, ringMessage("🌿 L’art s’invite dans le paysage",
-                "Plusieurs découvertes se trouvent dans les environs. Gardez l’œil ouvert !", horizon));
-        if (horizon.size() >= 4) return selection(horizon, ringMessage("💎 Un parcours artistique se dessine",
-                "Quelques découvertes se trouvent dans le secteur. Une petite marche pourrait en révéler d’autres !", horizon));
-        // Rural fallback mirrors the JavaScript engine: with fewer than four
-        // pieces within 1 km, notify only when the next kilometre has at most
-        // two pieces; three or more means better options may be ahead.
-        if (!horizon.isEmpty() && outerHorizon.size() <= 2) {
-            List<DiscoveryDistance> items = combine(horizon, outerHorizon);
-            return selection(items, ringMessage("🌲 Pépite de région en vue !",
-                    "Une découverte se trouve un peu plus loin. Préparez-vous à faire un arrêt découverte !", items));
+                "Des découvertes artistiques à proximité et dans les environs. Le quartier réserve de belles surprises !", horizon));
+        if (horizon.size() >= 4) return selection(horizon, ringMessage("💎 L’art s’invite dans le paysage",
+                "Une exploration des environs pourrait révéler de nouveaux trésors artistiques !", horizon));
+        if (!outerHorizon.isEmpty()) {
+            return selection(outerHorizon, ringMessage("🌲 Pépite de région en vue !",
+                    "En poussant un peu plus loin on fait parfois des belles découvertes. Regarde ta carte !", outerHorizon));
         }
         return null;
     }
@@ -319,14 +306,6 @@ public final class MonaNativeProximityEngine {
 
     private static String ringMessage(String title, String description, List<DiscoveryDistance> ring) {
         return title + "\n" + description;
-    }
-
-    private static String quantityDescriptor(int count) {
-        if (count == 1) return "une découverte";
-        if (count <= 3) return "quelques découvertes";
-        if (count <= 6) return "plusieurs découvertes";
-        if (count <= 11) return "une belle sélection de découvertes";
-        return "un véritable concentré de découvertes";
     }
 
     private static List<DiscoveryDistance> combine(

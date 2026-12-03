@@ -301,13 +301,6 @@ export class ProximityNotificationService {
     const ringBtoC = inRing(300, 1000);
     const horizon = inRing(0, 1000);
     const outerHorizon = inRing(1001, 2000);
-    const quantityDescriptor = (count: number) => {
-      if (count === 1) return 'une découverte';
-      if (count <= 3) return 'quelques découvertes';
-      if (count <= 6) return 'plusieurs découvertes';
-      if (count <= 11) return 'une belle sélection de découvertes';
-      return 'un véritable concentré de découvertes';
-    };
     const notify = (
       items: typeof discoveriesWithDistance,
       title: string,
@@ -326,52 +319,48 @@ export class ProximityNotificationService {
     };
 
     if (ringA.length >= 5) {
-      return notify(ringA, '🔥 Un vrai nid d’art !', `Vous êtes entouré·e par ${quantityDescriptor(ringA.length)}, juste à quelques pas. Sortez l’appareil photo !`, 'ring_a_no_new_piece');
+      return notify(ringA, '🔥 Un vrai nid d’art !', 'Une belle concentration de découvertes à quelques mètres. L’appareil photo va servir !', 'ring_a_no_new_piece');
     }
     if (ringA.length >= 3) {
-      return notify(ringA, '👀 Ouvrez l’œil !', `${quantityDescriptor(ringA.length)} se cachent tout près. Saurez-vous les repérer sur la carte ?`, 'ring_a_no_new_piece');
+      return notify(ringA, '👀 L’art se cache tout près !', 'Des découvertes sont à moins de 300 mètres. Combien en trouveras-tu ?', 'ring_a_no_new_piece');
     }
     if (ringB.length >= 7) {
-      return notify(ringB, '📍 Un quartier plein de découvertes !', `Une belle concentration de ${quantityDescriptor(ringB.length)} vous attend à quelques minutes d’ici. Un petit détour ?`, 'ring_b_no_new_piece');
+      return notify(ringB, '📍 Un quartier plein de découvertes !', 'Ça déborde de découvertes à quelques coins de rue ! Envie de faire un petit détour ?', 'ring_b_no_new_piece');
     }
     if (ringB.length >= 5) {
-      return notify(ringB, '🎨 De l’art sur votre chemin', `${quantityDescriptor(ringB.length)} se profilent dans le quartier. Gardez l’œil ouvert !`, 'ring_b_no_new_piece');
+      return notify(ringB, '🎨 De l’art dans le quartier !', 'Des decouvertes à proximité. Une belle occasion d’explorer le secteur !', 'ring_b_no_new_piece');
     }
     if (ringA.length + ringB.length >= 5) {
       const items = [...ringA, ...ringB];
-      return notify(items, '🏛️ Un terrain de jeu artistique !', `Ce secteur regorge de ${quantityDescriptor(items.length)}. Une petite balade vous permettra peut-être d’en croiser plusieurs !`, 'ring_ab_no_new_piece');
+      return notify(items, '🏛️ Un secteur riche en découvertes !', "T'as pas envie d'une ballade à la recherche de nouveaux trésors culturels ?", 'ring_ab_no_new_piece');
     }
     if (ringA.length + ringB.length >= 4) {
       const items = [...ringA, ...ringB];
-      return notify(items, '✨ Une ruelle inspirante tout près', `${quantityDescriptor(items.length)} sont éparpillées à proximité. Parfait pour une petite marche d’exploration !`, 'ring_ab_no_new_piece');
+      return notify(items, '✨ Une ballade pleine de potentiel !', 'Il y a quelques pépites dans le secteur qui pourraient piquer ta curiosité !', 'ring_ab_no_new_piece');
     }
     if (ringC.length >= 15) {
-      return notify(ringC, '🏢 Un beau secteur culturel à explorer !', 'Un véritable concentré de découvertes vous attend dans les environs. Consultez la carte pour préparer votre itinéraire !', 'ring_c_no_new_piece');
+      return notify(ringC, '🏢 Un secteur culturel à explorer !', 'Un véritable concentré de découvertes dans les environs ! Regarde la carte pour programmer ton prochain parcours culturel !', 'ring_c_no_new_piece');
     }
     if (ringC.length >= 10) {
-      return notify(ringC, '🗺️ Curiosités à l’horizon...', 'Une belle sélection de découvertes vous attend un peu plus loin. Prêt·e pour l’aventure ?', 'ring_c_no_new_piece');
+      return notify(ringC, '🗺️ De quoi animer ta curiosité !', 'L’aventure artistique continue : il y a plein de découvertes à l’horizon !', 'ring_c_no_new_piece');
     }
     if (ringBtoC.length >= 12) {
-      return notify(ringBtoC, '🚀 Destination artistique en vue !', 'Un véritable parcours culturel se dessine dans le quartier. Ouvrez la carte pour ne rien manquer !', 'ring_bc_no_new_piece');
+      return notify(ringBtoC, '🚀 Destination artistique en vue !', 'Un parcours culturel se dessine dans le quartier et les environs. De belles découvertes en perspective !', 'ring_bc_no_new_piece');
     }
     if (ringBtoC.length >= 7) {
-      return notify(ringBtoC, '💎 L’art s’invite dans le paysage', 'Plusieurs découvertes s’étendent dans les environs. Gardez l’œil ouvert !', 'ring_bc_no_new_piece');
+      return notify(ringBtoC, '🏞️ Envie d’une promenade artistique ?', "Il y a plusieurs oeuvres à découvrir dans les environs. L'art se trouve parfois là où on ne l’attend pas !", 'ring_bc_no_new_piece');
     }
     if (horizon.length >= 6) {
-      return notify(horizon, '🌿 L’art s’invite dans le paysage', 'Plusieurs découvertes se trouvent dans les environs. Gardez l’œil ouvert !', 'horizon_no_new_piece');
+      return notify(horizon, '🌿 L’art s’invite dans le paysage', 'Des découvertes artistiques à proximité et dans les environs. Le quartier réserve de belles surprises !', 'horizon_no_new_piece');
     }
     if (horizon.length >= 4) {
-      return notify(horizon, '💎 Un parcours artistique se dessine', 'Quelques découvertes se trouvent dans le secteur. Une petite marche pourrait en révéler d’autres !', 'horizon_no_new_piece');
+      return notify(horizon, '💎 L’art s’invite dans le paysage', 'Une exploration des environs pourrait révéler de nouveaux trésors artistiques !', 'horizon_no_new_piece');
     }
-    // Rural fallback: if the 0-1 km horizon is still sparse, two or fewer
-    // pieces in the next kilometre mean the user may not find much soon.
-    // Three or more outer pieces suggest a better area may be ahead, so stay
-    // silent instead.
-    if (outerHorizon.filter((item) => item.isUncollected).length <= 2) {
+    if (outerHorizon.filter((item) => item.isUncollected).length >= 1) {
       return notify(
-        [...horizon, ...outerHorizon],
+        outerHorizon,
         '🌲 Pépite de région en vue !',
-        'Une découverte se trouve un peu plus loin. Préparez-vous à faire un arrêt découverte !',
+        'En poussant un peu plus loin on fait parfois des belles découvertes. Regarde ta carte !',
         'rural_fallback_no_new_piece',
       );
     }
