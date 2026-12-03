@@ -31,6 +31,12 @@ const routes: RouteRecordRaw[] = [
         path: "more",
         component: () => import("@/views/MorePage.vue"),
       },
+      {
+        path: "artist/:id",
+        name: "ArtistDetails",
+        component: () => import("@/components/ArtistDetails.vue"),
+        props: true,
+      },
     ],
   },
   {
@@ -45,12 +51,6 @@ const routes: RouteRecordRaw[] = [
     path: "/discoveries",
     name: "Discoveries",
     component: () => import("@/views/CategoryPage.vue"),
-  },
-  {
-    path: "/artist/:id",
-    name: "ArtistDetails",
-    component: () => import("@/components/ArtistDetails.vue"),
-    props: true,
   },
   {
     path: "/discovery-review",

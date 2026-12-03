@@ -622,16 +622,15 @@ export default {
     },
 
     activateMap() {
-      const mapInstructions = {
-        path: "/tabs/map/",
+      this.$emit("close-discovery-details-full-modale");
+
+      this.$router.replace({
+        path: "/tabs/map",
         query: {
           type: this.discovery.dType,
           id: this.discovery.id,
         },
-      };
-
-      this.$emit("close-discovery-details-full-modale");
-      this.$router.push(mapInstructions);
+      });
     },
 
     async activateCamera() {
