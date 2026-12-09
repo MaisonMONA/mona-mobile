@@ -30,6 +30,7 @@
          artist.links?.website || artist.links?.wikipedia ||
          artist.links?.facebook || artist.links?.instagram">
 
+      <p>En savoir plus:</p>
       <!-- Biography -->
       <a
         v-if="artist.links?.bio?.fr" :href="artist.links.bio.fr"
@@ -118,12 +119,15 @@
           </ion-label>
         </ion-item>
       </ion-list>
-      <ion-button
-      v-if="artworksDetails.length > 6" expand="block"
-      fill="outline" class="see-all-artworks-button"
+
+      <button
+      v-if="artworksDetails.length > 6"  class="load-more"
       @click="showAllArtworks = !showAllArtworks">
-        {{ showAllArtworks ? "Voir moins" : "Voir toutes ses œuvres" }}
-      </ion-button>
+        {{ showAllArtworks ? "VOIR MOINS" : "VOIR TOUTES SES ŒUVRES" }}
+      <ion-icon :icon="showAllArtworks ? chevronUpOutline : chevronDownOutline"></ion-icon>
+      </button>
+
+      
     </div>
     <div v-else class="empty">
       Artiste introuvable.
@@ -160,7 +164,7 @@ import {
   IonModal
 } from "@ionic/vue";
 
-import { chevronBackOutline } from "ionicons/icons";
+import { chevronBackOutline, chevronUpOutline, chevronDownOutline } from "ionicons/icons";
 import DiscoveryDetailsFullModale from "@/components/DiscoveryDetailsFullModale.vue";
 import { ArtworkDatabase } from "@/internal/databases/ArtworkDatabase";
 import { ArtistDatabase } from "@/internal/databases/ArtistDatabase";
@@ -207,6 +211,8 @@ export default {
     return{
       Distance,
       chevronBackOutline,
+      chevronUpOutline,
+      chevronDownOutline,
       
 
       discoveryDetailsModalOpen: false,
@@ -473,6 +479,7 @@ export default {
 
 .artist-bio a {
   display: block;
+  padding-top:2px;
   color:#222222;
 }
 
@@ -544,6 +551,25 @@ ion-list {
   text-align: end;
 }
 
+.load-more {
+  width: calc(100% - 40px);
+  margin: 12px 20px 25px;
+  min-height: 58px;
+  border: none;
+  border-radius: 14px;
+  background: #DCDDF3;
+  color: #000;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.load-more ion-icon {
+  font-size: 23px;
+}
 
 @media (max-width: 360px) {
   .artist-title {
