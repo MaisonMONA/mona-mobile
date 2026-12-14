@@ -20,7 +20,16 @@
         
         <div class="artist-avatar">
           <img src="/assets/drawable/icons/defaultUserAvatar.svg" alt="Default avatar"/>
+          <!-- TODO Avatar bleu ou jaune
+          <img class="artist-avatar"
+            :src="artist.is === 'collective' ? '/assets/drawable/icons/collectiveAvatar.svg'
+            : '/assets/drawable/icons/individualAvatar.svg'"
+            :alt="artist.is === 'collective' ? 'Avatar du collectif'
+            : 'Avatar de l’artiste'"
+          />
+        -->
         </div>
+        
 
       </div>
 

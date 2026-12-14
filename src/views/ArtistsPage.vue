@@ -27,6 +27,14 @@
                     <ion-item id="artist-result" v-for="artist in sortedArtists" :key="artist.id" 
                     @click="openArtistDetails(artist)"> 
                       <img class = "artist-icon" src="/assets/drawable/icons/defaultUserAvatar.svg" alt="Default avatar"/>
+                      <!-- TODO Avatar bleu ou jaune
+                      <img class="artist-avatar"
+                      :src="artist.is === 'collective' ? '/assets/drawable/icons/collectiveAvatar.svg'
+                      : '/assets/drawable/icons/individualAvatar.svg'"
+                      :alt="artist.is === 'collective' ? 'Avatar du collectif'
+                      : 'Avatar de l’artiste'"
+                      />
+                      -->
                       <ion-label>
                         <h2>{{ artist.name }}</h2>
                         <p>{{ getArtworkCount(artist) }} œuvres répertoriées</p>
