@@ -1326,6 +1326,10 @@ h1 {
   cursor: pointer;
 }
 
+.boroughs-card:active {
+  background: #B5B8E5;
+}
+
 .boroughs-card.selected {
   background: #EEF0FF;
   border-color: #4D58CB;
